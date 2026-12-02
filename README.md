@@ -12,7 +12,7 @@ A public single-page web application for exploring UK mobile library stops, time
 
 ## Style Guide & Theme
 
-All colours, typography (`Nunito` and `Nunito Sans`), uniform `8px` corner rounding, borderless block buttons, external link indicators, and custom surface tokens are centralized in [`src/theme.js`](./src/theme.js) and documented in [`STYLE_GUIDE.md`](./STYLE_GUIDE.md).
+All colours, typography (`Nunito` and `Plus Jakarta Sans`), uniform `8px` corner rounding, borderless block buttons, external link indicators, and custom surface tokens are centralized in [`src/theme.js`](./src/theme.js) and documented in [`STYLE_GUIDE.md`](./STYLE_GUIDE.md).
 
 ## Development
 

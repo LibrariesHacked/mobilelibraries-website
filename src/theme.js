@@ -4,7 +4,7 @@ import { common } from '@mui/material/colors'
 const HEADING_FONT_FAMILY =
   "'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
 const BODY_FONT_FAMILY =
-  "'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+  "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
 
 /** Single uniform corner radius (8px) applied consistently across the style guide and all components. */
 const UNIFORM_BORDER_RADIUS = 8
@@ -49,7 +49,7 @@ let theme = createTheme({
     },
     text: {
       primary: '#1F3A18',
-      secondary: '#4A5F43'
+      secondary: '#33482D'
     },
     success: {
       main: '#8DB66A',
@@ -174,12 +174,12 @@ theme = createTheme(theme, {
     },
     body1: {
       fontFamily: BODY_FONT_FAMILY,
-      fontWeight: 400,
+      fontWeight: 500,
       color: theme.palette.text.primary
     },
     body2: {
       fontFamily: BODY_FONT_FAMILY,
-      fontWeight: 400,
+      fontWeight: 500,
       color: theme.palette.text.secondary
     },
     button: {

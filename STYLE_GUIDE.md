@@ -22,19 +22,19 @@ The colour palette is derived from the **MobileLibraries ("Opposite the willow t
 | **Secondary Dark** | `palette.secondary.dark` | `#B97C00` | Active 60-second route section line on the map |
 | **Tertiary (Rust)** | `palette.tertiary.main` | `#C4622D` | Map stop circles and selected stop pin |
 | **Primary Text** | `palette.text.primary` | `#1F3A18` | Dark forest green body copy, stop names, and field values |
-| **Secondary Text** | `palette.text.secondary` | `#4A5F43` | Muted olive green secondary metadata |
+| **Secondary Text** | `palette.text.secondary` | `#33482D` | High-contrast dark olive secondary metadata |
 
 ---
 
 ## 2. Typography
 
- Google Fonts (`Nunito` and `Nunito Sans`) are loaded in [`index.html`](./index.html) and configured in `theme.typography`:
+Google Fonts (`Nunito` and `Plus Jakarta Sans`) are loaded in [`index.html`](./index.html) and configured in `theme.typography`:
 
 - **Headings, Subtitles, Captions, Buttons, Chips & Links (`Nunito`)**:
   - `h1`–`h6`: `fontWeight: 800`, forest green (`primary.main`) for page headings (`h1`–`h4`) and dark green (`text.primary`) for card titles (`h5`–`h6`).
   - `subtitle1`, `subtitle2`, `caption`, `button`: `fontWeight: 700`.
-- **Body Copy & Data Values (`Nunito Sans`)**:
-  - `body1`, `body2`: `fontWeight: 400` (`600` for emphasized data values).
+- **Body Copy & Data Values (`Plus Jakarta Sans`)**:
+  - `body1`, `body2`: `fontWeight: 500` (`600` for emphasized data values).
 - **Detail Field Hierarchy (`theme.custom.fieldLabel` & `theme.custom.fieldValue`)**:
   - Labels (`Address`, `Frequency`, `Stop time`, `Access`, `Mobile library`, `Routes`) use `theme.custom.fieldLabel` (`color: primary.main`, `fontWeight: 800`, `0.78rem`).
   - Values use `theme.custom.fieldValue` (`color: text.primary`, `fontWeight: 600`, `0.92rem`) for high contrast and legibility.
