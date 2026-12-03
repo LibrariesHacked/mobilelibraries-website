@@ -585,7 +585,7 @@ const Stops = () => {
           px: 0.5
         }}
       >
-        <Typography variant='subtitle2'>
+        <Typography variant='subtitle2' component='h2'>
           {totalCount > 0
             ? t('stops.headingCount', { count: totalCount.toLocaleString() })
             : t('stops.heading')}
@@ -650,7 +650,7 @@ const Stops = () => {
                     : (
                       <Stack spacing={1.25}>
                         <Box>
-                          <Typography variant='subtitle2' sx={{ color: 'primary.main', mb: 0.25 }}>
+                          <Typography variant='subtitle2' component='h3' sx={{ color: 'primary.main', mb: 0.25 }}>
                             {t('stops.empty.howItWorksTitle')}
                           </Typography>
                           <Typography variant='body2'>

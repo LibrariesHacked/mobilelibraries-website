@@ -75,6 +75,8 @@
     "homeTitle": "Return to mobile libraries map and stop finder",
     "accessibility": "Accessibility",
     "accessibilityTitle": "About the accessibility of this site",
+    "api": "API",
+    "apiTitle": "Developer guide and Swagger documentation for the MobileLibraries API",
     "data": "Data",
     "dataTitle": "Maintaining the data used on this site and licensing",
     "privacy": "Privacy",
@@ -83,7 +85,31 @@
   "pages": {
     "loading": "Loading page…",
     "error": "This page couldn't be loaded. Please try again later.",
-    "homeLogoAriaLabel": "MobileLibraries home"
+    "homeLogoAriaLabel": "MobileLibraries home",
+    "servicesHeading": "Council mobile library services",
+    "servicesIntro": "Select a council service to view its stops and routes on the map:"
+  },
+  "seo": {
+    "home": {
+      "title": "MobileLibraries — UK mobile library stops, routes & timetables",
+      "description": "Find UK mobile library stops, routes, timetables, and live van locations near your postcode or village."
+    },
+    "accessibility": {
+      "title": "Accessibility — MobileLibraries",
+      "description": "Accessibility statement and keyboard/screen-reader support for MobileLibraries."
+    },
+    "api": {
+      "title": "API & Developer Guide — MobileLibraries",
+      "description": "REST API, Swagger documentation, vector tiles, and data model guide for UK mobile library data."
+    },
+    "data": {
+      "title": "Data & Licensing — MobileLibraries",
+      "description": "Open data sources, council mobile library services covered, and licensing on MobileLibraries."
+    },
+    "privacy": {
+      "title": "Privacy — MobileLibraries",
+      "description": "Privacy policy for MobileLibraries: how location searches and site analytics are handled."
+    }
   },
   "notifications": {
     "dismiss": "Dismiss notification"

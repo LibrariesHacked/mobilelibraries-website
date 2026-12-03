@@ -33,6 +33,8 @@ const Search = () => {
           component='img'
           src='/images/mobilelibraries-header.svg'
           alt={t('brand.logoAlt')}
+          width={3072}
+          height={1024}
           sx={{
             width: '100%',
             maxWidth: 320,

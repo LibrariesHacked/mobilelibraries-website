@@ -23,6 +23,11 @@ const FOOTER_LINKS = [
     titleKey: 'footer.accessibilityTitle'
   },
   {
+    to: '/api',
+    labelKey: 'footer.api',
+    titleKey: 'footer.apiTitle'
+  },
+  {
     to: '/data',
     labelKey: 'footer.data',
     titleKey: 'footer.dataTitle'

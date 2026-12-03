@@ -16,6 +16,7 @@ import Notification from './Notification'
 import TripDetails from './TripDetails'
 
 import Accessibility from './pages/accessibility.md'
+import ApiDocs from './pages/api.md'
 import Data from './pages/data.md'
 import Privacy from './pages/privacy.md'
 
@@ -24,7 +25,18 @@ import * as mobilesModel from './models/mobiles'
 import * as routesModel from './models/routes'
 
 import { useApplicationStateValue } from './context/applicationState'
+import { useSearchStateValue } from './context/searchState'
 import { createLookup } from './helpers/utils'
+import { t } from './locales'
+
+const SITE_ORIGIN = 'https://www.mobilelibraries.org'
+const ROUTE_SEO_KEYS = {
+  '/': 'home',
+  '/accessibility': 'accessibility',
+  '/api': 'api',
+  '/data': 'data',
+  '/privacy': 'privacy'
+}
 
 const MemoMarkdownPage = lazy(() => import('./MarkdownPage'))
 
@@ -39,8 +51,36 @@ const IDLE_POLL_INTERVAL_MS = 300000
  * @returns {JSX.Element} Application layout element.
  */
 const ApplicationLayout = () => {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const [{ localAuthorities }] = useApplicationStateValue()
+  const [, dispatchSearch] = useSearchStateValue()
   const isHome = pathname === '/'
+
+  useEffect(() => {
+    const seoKey = ROUTE_SEO_KEYS[pathname] || 'home'
+    document.title = t(`seo.${seoKey}.title`)
+
+    const descMeta = document.querySelector('meta[name="description"]')
+    if (descMeta) descMeta.setAttribute('content', t(`seo.${seoKey}.description`))
+
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) {
+      const canonicalPath = pathname === '/' ? '/' : pathname
+      canonical.setAttribute('href', `${SITE_ORIGIN}${canonicalPath}`)
+    }
+  }, [pathname])
+
+  useEffect(() => {
+    if (!isHome || localAuthorities.length === 0 || !search) return
+    const authorityParam = new URLSearchParams(search).get('authority')
+    if (!authorityParam) return
+    const match = localAuthorities.find(
+      la => String(la.id) === authorityParam || la.code === authorityParam
+    )
+    if (match) {
+      dispatchSearch({ type: 'FilterByLocalAuthority', localAuthorityId: match.id })
+    }
+  }, [isHome, localAuthorities, search, dispatchSearch])
 
   return (
     <Box
@@ -72,7 +112,8 @@ const ApplicationLayout = () => {
               path='/accessibility'
               element={<MemoMarkdownPage page={Accessibility} />}
             />
-            <Route path='/data' element={<MemoMarkdownPage page={Data} />} />
+            <Route path='/api' element={<MemoMarkdownPage page={ApiDocs} />} />
+            <Route path='/data' element={<MemoMarkdownPage page={Data} showServices />} />
             <Route
               path='/privacy'
               element={<MemoMarkdownPage page={Privacy} />}

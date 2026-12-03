@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
   <meta charset="utf-8" />
@@ -13,15 +13,47 @@
   <link rel="apple-touch-icon" href="/images/mobilelibraries-app-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#3E6B2F" />
+
+  <title>MobileLibraries — UK mobile library stops, routes &amp; timetables</title>
+  <meta name="description" content="Find UK mobile library stops, routes, timetables, and live van locations near your postcode or village." />
+  <link rel="canonical" href="https://www.mobilelibraries.org/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MobileLibraries" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://www.mobilelibraries.org/" />
   <meta property="og:title" content="MobileLibraries — Opposite the willow tree" />
-  <meta property="og:description" content="Mobile library stops, routes, and timetables" />
+  <meta property="og:description" content="Find UK mobile library stops, routes, timetables, and live van locations near your postcode or village." />
   <meta property="og:image" content="https://www.mobilelibraries.org/images/mobilelibraries-og-image.png" />
-  <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
+  <meta property="og:image:width" content="2048" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="MobileLibraries — UK mobile library stops, routes, and timetables" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MobileLibraries — Opposite the willow tree" />
+  <meta name="twitter:description" content="Find UK mobile library stops, routes, timetables, and live van locations near your postcode or village." />
+  <meta name="twitter:image" content="https://www.mobilelibraries.org/images/mobilelibraries-og-image.png" />
+  <meta name="twitter:image:alt" content="MobileLibraries — UK mobile library stops, routes, and timetables" />
+
   <link rel="manifest" href="/manifest.json" />
-  <title>Mobile libraries</title>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MobileLibraries",
+      "url": "https://www.mobilelibraries.org/",
+      "description": "Find UK mobile library stops, routes, timetables, and live van locations near your postcode or village.",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Libraries Hacked",
+        "url": "https://www.librarieshacked.org/"
+      }
+    }
+  </script>
 
   <script>
     (function () {
@@ -35,7 +67,19 @@
 </head>
 
 <body>
-  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <noscript>
+    <main style="max-width: 720px; margin: 2rem auto; padding: 1.5rem; font-family: sans-serif; color: #1F3A18;">
+      <h1>MobileLibraries — UK mobile library stops, routes &amp; timetables</h1>
+      <p>Find UK mobile library stops, routes, printable PDF timetables, calendar reminders, and live van locations near your postcode or village.</p>
+      <p>JavaScript is required to use the interactive map and stop finder.</p>
+      <nav aria-label="Supporting pages">
+        <a href="/api">API &amp; developer guide</a> ·
+        <a href="/data">Data &amp; licensing</a> ·
+        <a href="/accessibility">Accessibility</a> ·
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </main>
+  </noscript>
   <div id="root"></div>
   <script type="module" src="/src/index.jsx"></script>
 </body>

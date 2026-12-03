@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography'
 import { alpha } from '@mui/material/styles'
 
 import ExternalLink from './ExternalLink'
+import { useApplicationStateValue } from './context/applicationState'
 import { t } from './locales'
 
 const options = {
@@ -16,6 +17,7 @@ const options = {
     h1: {
       component: Typography,
       props: {
+        component: 'h1',
         gutterBottom: true,
         variant: 'h4',
         sx: { mb: 2 }
@@ -24,6 +26,7 @@ const options = {
     h2: {
       component: Typography,
       props: {
+        component: 'h2',
         gutterBottom: true,
         variant: 'h5',
         sx: { mt: 3.5, mb: 1.5, '&:first-of-type': { mt: 0 } }
@@ -32,6 +35,7 @@ const options = {
     h3: {
       component: Typography,
       props: {
+        component: 'h3',
         gutterBottom: true,
         variant: 'h6',
         sx: { mt: 2.5, mb: 1 }
@@ -40,6 +44,7 @@ const options = {
     h4: {
       component: Typography,
       props: {
+        component: 'h4',
         gutterBottom: true,
         variant: 'subtitle1',
         sx: { mt: 2, mb: 1.5 }
@@ -83,6 +88,23 @@ const options = {
           <Typography component='span' variant='body1' sx={{ lineHeight: 1.7 }} {...props} />
         </Box>
       )
+    },
+    code: {
+      component: ({ ...props }) => (
+        <Box
+          component='code'
+          sx={theme => ({
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+            fontSize: '0.88em',
+            px: 0.65,
+            py: 0.2,
+            borderRadius: 0.5,
+            backgroundColor: theme.palette.background.subtle,
+            color: theme.palette.primary.dark
+          })}
+          {...props}
+        />
+      )
     }
   }
 }
@@ -93,7 +115,8 @@ const options = {
  * @returns {JSX.Element} Rendered markdown page.
  */
 const MarkdownPage = props => {
-  const { page } = props
+  const { page, showServices = false } = props
+  const [{ localAuthorities }] = useApplicationStateValue()
   const [pageText, setPageText] = useState('')
   const [pageStatus, setPageStatus] = useState('loading')
 
@@ -136,33 +159,37 @@ const MarkdownPage = props => {
           pb: { xs: 2, sm: 3 }
         }}
       >
-        <Box
-          component={RouterLink}
-          to='/'
-          title={t('brand.homeTitle')}
-          aria-label={t('pages.homeLogoAriaLabel')}
-          sx={theme => ({
-            display: 'inline-flex',
-            borderRadius: 1,
-            '&:focus-visible': {
-              outline: theme.custom.outlineFocus,
-              outlineOffset: 4
-            }
-          })}
-        >
+        <Box component='h1' sx={{ m: 0, display: 'inline-flex' }}>
           <Box
-            component='img'
-            src='/images/mobilelibraries-header.svg'
-            alt={t('brand.logoAlt')}
-            sx={{
-              width: '100%',
-              maxWidth: { xs: 240, sm: 300 },
-              height: 'auto',
-              display: 'block',
-              filter: 'brightness(1.021)',
-              mixBlendMode: 'multiply'
-            }}
-          />
+            component={RouterLink}
+            to='/'
+            title={t('brand.homeTitle')}
+            aria-label={t('pages.homeLogoAriaLabel')}
+            sx={theme => ({
+              display: 'inline-flex',
+              borderRadius: 1,
+              '&:focus-visible': {
+                outline: theme.custom.outlineFocus,
+                outlineOffset: 4
+              }
+            })}
+          >
+            <Box
+              component='img'
+              src='/images/mobilelibraries-header.svg'
+              alt={t('brand.logoAlt')}
+              width={3072}
+              height={1024}
+              sx={{
+                width: '100%',
+                maxWidth: { xs: 240, sm: 300 },
+                height: 'auto',
+                display: 'block',
+                filter: 'brightness(1.021)',
+                mixBlendMode: 'multiply'
+              }}
+            />
+          </Box>
         </Box>
       </Box>
       <Paper
@@ -183,7 +210,37 @@ const MarkdownPage = props => {
               <Typography role='status' variant='body1'>{t('pages.loading')}</Typography>
               )
             : (
-              <ReactMarkdown options={options}>{pageText}</ReactMarkdown>
+              <>
+                <ReactMarkdown options={options}>{pageText}</ReactMarkdown>
+                {showServices && localAuthorities.length > 0 && (
+                  <Box component='section' aria-labelledby='services-directory-heading' sx={{ mt: 4 }}>
+                    <Typography id='services-directory-heading' component='h2' variant='h5' gutterBottom>
+                      {t('pages.servicesHeading')}
+                    </Typography>
+                    <Typography variant='body1' sx={{ mb: 2, lineHeight: 1.75 }}>
+                      {t('pages.servicesIntro')}
+                    </Typography>
+                    <Box
+                      component='ul'
+                      sx={{
+                        m: 0,
+                        pl: 3,
+                        display: 'grid',
+                        gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                        gap: 0.75
+                      }}
+                    >
+                      {localAuthorities.map(la => (
+                        <Box component='li' key={`svc_${la.id}`}>
+                          <Link component={RouterLink} to={`/?authority=${la.id}`}>
+                            {la.name}
+                          </Link>
+                        </Box>
+                      ))}
+                    </Box>
+                  </Box>
+                )}
+              </>
               )}
       </Paper>
     </Box>
