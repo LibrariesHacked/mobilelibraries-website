@@ -8,27 +8,29 @@ import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
+import { t } from './locales'
+
 const FOOTER_LINKS = [
   {
     to: '/',
-    label: 'Home',
-    title: 'Return to mobile libraries map and stop finder',
+    labelKey: 'footer.home',
+    titleKey: 'footer.homeTitle',
     hideOnHome: true
   },
   {
     to: '/accessibility',
-    label: 'Accessibility',
-    title: 'About the accessibility of this site'
+    labelKey: 'footer.accessibility',
+    titleKey: 'footer.accessibilityTitle'
   },
   {
     to: '/data',
-    label: 'Data',
-    title: 'Maintaining the data used on this site and licensing'
+    labelKey: 'footer.data',
+    titleKey: 'footer.dataTitle'
   },
   {
     to: '/privacy',
-    label: 'Privacy',
-    title: 'About your privacy on this site'
+    labelKey: 'footer.privacy',
+    titleKey: 'footer.privacyTitle'
   }
 ]
 
@@ -76,7 +78,7 @@ const Footer = ({ compact = false }) => {
             component={Link}
             to={item.to}
             variant='text'
-            title={item.title}
+            title={t(item.titleKey)}
             sx={{
               fontSize: '1rem',
               fontWeight: 800,
@@ -86,7 +88,7 @@ const Footer = ({ compact = false }) => {
               whiteSpace: 'nowrap'
             }}
           >
-            {item.label}
+            {t(item.labelKey)}
           </Button>
         </React.Fragment>
       ))}
@@ -97,7 +99,7 @@ const Footer = ({ compact = false }) => {
     return (
       <Box
         component='nav'
-        aria-label='Supporting pages'
+        aria-label={t('footer.navLabel')}
         sx={theme => ({
           position: 'absolute',
           bottom: 12,

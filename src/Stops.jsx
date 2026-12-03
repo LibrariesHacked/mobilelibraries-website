@@ -16,16 +16,17 @@ import Typography from '@mui/material/Typography'
 import CalendarTodayIcon from '@mui/icons-material/CalendarTodayRounded'
 import CloseIcon from '@mui/icons-material/CloseRounded'
 import DirectionsBusIcon from '@mui/icons-material/DirectionsBusRounded'
+import EventAvailableIcon from '@mui/icons-material/EventAvailableRounded'
 import ExpandLessIcon from '@mui/icons-material/ExpandLessRounded'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMoreRounded'
-import PrintIcon from '@mui/icons-material/PrintRounded'
-import SaveIcon from '@mui/icons-material/SaveAltRounded'
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdfRounded'
 
 import { useSearchStateValue } from './context/searchState'
 import { useViewStateValue } from './context/viewState'
 
 import ExternalLink from './ExternalLink'
 import ServiceFilter from './ServiceFilter'
+import { t } from './locales'
 import { formatTimeWindow } from './helpers/dates'
 import * as geoHelper from './helpers/geo'
 import * as stopModel from './models/stops'
@@ -166,7 +167,10 @@ const StopCard = React.memo(({ stop, selected, expanded, onSelect, onToggleExpan
           </Box>
         </CardActionArea>
         <IconButton
-          aria-label={`${expanded ? 'Hide' : 'Show'} details for ${stop.name}`}
+          aria-label={t(
+            expanded ? 'stops.actions.hideDetails' : 'stops.actions.showDetails',
+            { name: stop.name }
+          )}
           aria-expanded={expanded}
           onClick={() => onToggleExpand(stop)}
           sx={{ flexShrink: 0, mx: { xs: 0.25, sm: 0.75 } }}
@@ -215,7 +219,7 @@ const StopCard = React.memo(({ stop, selected, expanded, onSelect, onToggleExpan
                   variant='caption'
                   sx={theme => theme.custom.fieldLabel}
                 >
-                  Address
+                  {t('stops.fields.address')}
                 </Typography>
                 <Typography
                   variant='body2'
@@ -238,7 +242,7 @@ const StopCard = React.memo(({ stop, selected, expanded, onSelect, onToggleExpan
                     variant='caption'
                     sx={theme => theme.custom.fieldLabel}
                   >
-                    Frequency
+                    {t('stops.fields.frequency')}
                   </Typography>
                   <Typography
                     variant='body2'
@@ -254,7 +258,7 @@ const StopCard = React.memo(({ stop, selected, expanded, onSelect, onToggleExpan
                     variant='caption'
                     sx={theme => theme.custom.fieldLabel}
                   >
-                    Stop time
+                    {t('stops.fields.stopTime')}
                   </Typography>
                   <Typography
                     variant='body2'
@@ -270,7 +274,7 @@ const StopCard = React.memo(({ stop, selected, expanded, onSelect, onToggleExpan
                     variant='caption'
                     sx={theme => theme.custom.fieldLabel}
                   >
-                    Access
+                    {t('stops.fields.access')}
                   </Typography>
                   <Typography
                     variant='body2'
@@ -288,7 +292,7 @@ const StopCard = React.memo(({ stop, selected, expanded, onSelect, onToggleExpan
                   variant='caption'
                   sx={theme => ({ ...theme.custom.fieldLabel, mb: 0.5 })}
                 >
-                  Mobile library
+                  {t('stops.fields.mobileLibrary')}
                 </Typography>
                 <Stack
                   direction='row'
@@ -338,24 +342,26 @@ const StopCard = React.memo(({ stop, selected, expanded, onSelect, onToggleExpan
                 <Button
                   size='small'
                   variant='outlined'
-                  startIcon={<SaveIcon />}
+                  startIcon={<EventAvailableIcon />}
+                  title={t('stops.actions.addToCalendarTitle')}
                   onClick={() => urlHelper.openUrl(stop.icsUrl)}
                 >
-                  Calendar
+                  {t('stops.actions.addToCalendar')}
                 </Button>
                 <Button
                   size='small'
                   variant='outlined'
-                  startIcon={<PrintIcon />}
+                  startIcon={<PictureAsPdfIcon />}
+                  title={t('stops.actions.printableTimetableTitle')}
                   onClick={() => urlHelper.openUrl(stop.pdfUrl)}
                 >
-                  PDF
+                  {t('stops.actions.printableTimetable')}
                 </Button>
               </Stack>
 
               {stop.timetable && (
                 <ExternalLink href={stop.timetable} sx={{ fontSize: '0.88rem' }}>
-                  Timetable
+                  {t('stops.actions.timetable')}
                 </ExternalLink>
               )}
             </Stack>
@@ -453,11 +459,14 @@ const Stops = () => {
           mobileFilter.length > 0 ||
           routeFilter.length > 0)
       ) {
-        const stops = await stopModel.getAllQueryStops(
-          localAuthorityFilter,
-          mobileFilter,
-          routeFilter
-        )
+        const stops =
+          (result.totalRowCount || 0) <= PAGE_SIZE
+            ? result.stops
+            : await stopModel.getAllQueryStops(
+              localAuthorityFilter,
+              mobileFilter,
+              routeFilter
+            )
         if (!active) return
 
         const stopCoordinates = stops.map(stop => [
@@ -577,16 +586,18 @@ const Stops = () => {
         }}
       >
         <Typography variant='subtitle2'>
-          Stops {totalCount > 0 ? `(${totalCount.toLocaleString()})` : ''}
+          {totalCount > 0
+            ? t('stops.headingCount', { count: totalCount.toLocaleString() })
+            : t('stops.heading')}
         </Typography>
         <Stack direction='row' spacing={0.5} sx={{ alignItems: 'center' }}>
           {loadingMobileStops && (
-            <CircularProgress size={16} aria-label='Loading stops' />
+            <CircularProgress size={16} aria-label={t('stops.loading')} />
           )}
           {currentStop && (
             <IconButton
               size='small'
-              aria-label={`Clear selected stop ${currentStop.name}`}
+              aria-label={t('stops.clearSelected', { name: currentStop.name })}
               onClick={() => {
                 dispatchSearch({
                   type: 'SetCurrentStop',
@@ -629,12 +640,87 @@ const Stops = () => {
             )
           : !loadingMobileStops
               ? (
-                <Card sx={{ p: 3, textAlign: 'center' }}>
-                  <Typography variant='body2'>
-                    {hasStopQuery
-                      ? 'No mobile library stops match your current search.'
-                      : 'Search for a place or choose a library service to find stops.'}
-                  </Typography>
+                <Card sx={{ p: 2, backgroundColor: 'background.detail' }}>
+                  {hasStopQuery
+                    ? (
+                      <Typography variant='body2' sx={{ textAlign: 'center' }}>
+                        {t('stops.empty.noResults')}
+                      </Typography>
+                      )
+                    : (
+                      <Stack spacing={1.25}>
+                        <Box>
+                          <Typography variant='subtitle2' sx={{ color: 'primary.main', mb: 0.25 }}>
+                            {t('stops.empty.howItWorksTitle')}
+                          </Typography>
+                          <Typography variant='body2'>
+                            {t('stops.empty.prompt')}
+                          </Typography>
+                        </Box>
+                        <Stack component='ul' spacing={0.5} sx={{ m: 0, pl: 2.25 }}>
+                          <Typography component='li' variant='body2'>
+                            {t('stops.empty.steps.search')}
+                          </Typography>
+                          <Typography component='li' variant='body2'>
+                            {t('stops.empty.steps.route')}
+                          </Typography>
+                          <Typography component='li' variant='body2'>
+                            {t('stops.empty.steps.van')}
+                          </Typography>
+                        </Stack>
+                        <Stack
+                          direction='row'
+                          spacing={1.5}
+                          useFlexGap
+                          sx={{
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            pt: 0.5
+                          }}
+                        >
+                          <Stack direction='row' spacing={0.6} sx={{ alignItems: 'center' }}>
+                            <Box
+                              aria-hidden='true'
+                              sx={{
+                                width: 11,
+                                height: 11,
+                                borderRadius: '50%',
+                                backgroundColor: 'primary.main',
+                                border: '2px solid',
+                                borderColor: 'common.white',
+                                boxShadow: theme => `0 0 0 2px ${theme.palette.secondary.light}`
+                              }}
+                            />
+                            <Typography variant='caption'>
+                              {t('stops.empty.mapKey.stop')}
+                            </Typography>
+                          </Stack>
+                          <Stack direction='row' spacing={0.6} sx={{ alignItems: 'center' }}>
+                            <Box
+                              aria-hidden='true'
+                              sx={{
+                                width: 16,
+                                height: 3,
+                                borderRadius: 1,
+                                backgroundColor: 'warmNeutral.main'
+                              }}
+                            />
+                            <Typography variant='caption'>
+                              {t('stops.empty.mapKey.route')}
+                            </Typography>
+                          </Stack>
+                          <Stack direction='row' spacing={0.5} sx={{ alignItems: 'center' }}>
+                            <DirectionsBusIcon
+                              aria-hidden='true'
+                              sx={{ fontSize: '0.95rem', color: 'primary.main' }}
+                            />
+                            <Typography variant='caption'>
+                              {t('stops.empty.mapKey.van')}
+                            </Typography>
+                          </Stack>
+                        </Stack>
+                      </Stack>
+                      )}
                 </Card>
                 )
               : null}

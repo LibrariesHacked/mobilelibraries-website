@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography'
 import { alpha } from '@mui/material/styles'
 
 import ExternalLink from './ExternalLink'
+import { t } from './locales'
 
 const options = {
   overrides: {
@@ -138,8 +139,8 @@ const MarkdownPage = props => {
         <Box
           component={RouterLink}
           to='/'
-          title='Return to MobileLibraries map'
-          aria-label='MobileLibraries home'
+          title={t('brand.homeTitle')}
+          aria-label={t('pages.homeLogoAriaLabel')}
           sx={theme => ({
             display: 'inline-flex',
             borderRadius: 1,
@@ -152,7 +153,7 @@ const MarkdownPage = props => {
           <Box
             component='img'
             src='/images/mobilelibraries-header.svg'
-            alt='MobileLibraries — Opposite the willow tree'
+            alt={t('brand.logoAlt')}
             sx={{
               width: '100%',
               maxWidth: { xs: 240, sm: 300 },
@@ -174,12 +175,12 @@ const MarkdownPage = props => {
         {pageStatus === 'error'
           ? (
             <Typography role='alert' variant='body1'>
-              This page couldn't be loaded. Please try again later.
+              {t('pages.error')}
             </Typography>
             )
           : pageStatus === 'loading'
             ? (
-              <Typography role='status' variant='body1'>Loading page…</Typography>
+              <Typography role='status' variant='body1'>{t('pages.loading')}</Typography>
               )
             : (
               <ReactMarkdown options={options}>{pageText}</ReactMarkdown>

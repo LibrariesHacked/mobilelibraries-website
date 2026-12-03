@@ -6,6 +6,7 @@ import Snackbar from '@mui/material/Snackbar'
 import CloseIcon from '@mui/icons-material/CloseRounded'
 
 import { useViewStateValue } from './context/viewState'
+import { t } from './locales'
 
 /**
  * Global snackbar notification banner for displaying user feedback messages.
@@ -13,7 +14,7 @@ import { useViewStateValue } from './context/viewState'
  */
 const Notification = () => {
   const [{ notificationOpen, notificationMessage }, dispatchView] =
-    useViewStateValue() //eslint-disable-line
+    useViewStateValue()
 
   const handleClose = () => {
     dispatchView({ type: 'SetNotification', notificationOpen: false })
@@ -37,7 +38,7 @@ const Notification = () => {
       action={[
         <IconButton
           key='close'
-          aria-label='Dismiss notification'
+          aria-label={t('notifications.dismiss')}
           onClick={handleClose}
           color='secondary'
           size='large'

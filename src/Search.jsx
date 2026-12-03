@@ -3,6 +3,7 @@ import React from 'react'
 import Box from '@mui/material/Box'
 
 import PostcodeSearch from './PostcodeSearch'
+import { t } from './locales'
 
 /**
  * Branded search header for the stop panel.
@@ -31,7 +32,7 @@ const Search = () => {
         <Box
           component='img'
           src='/images/mobilelibraries-header.svg'
-          alt='MobileLibraries — Opposite the willow tree'
+          alt={t('brand.logoAlt')}
           sx={{
             width: '100%',
             maxWidth: 320,

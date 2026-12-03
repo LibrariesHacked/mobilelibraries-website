@@ -110,10 +110,10 @@ const TRIP_LINE_OFFSET = [
 
 const TRIPS_ARROWS_LAYOUT = {
   'symbol-placement': 'line',
-  'symbol-spacing': 85,
+  'symbol-spacing': 90,
   'text-field': '▸',
   'text-font': ['Source Sans Pro Bold'],
-  'text-size': ['interpolate', ['linear'], ['zoom'], 10, 12, 18, 20],
+  'text-size': ['interpolate', ['linear'], ['zoom'], 10, 12, 14, 15, 18, 18],
   'text-keep-upright': false,
   'text-rotation-alignment': 'map',
   'text-allow-overlap': true,
@@ -123,19 +123,19 @@ const TRIPS_ARROWS_LAYOUT = {
 const TRIPS_ARROWS_PAINT = {
   'text-color': theme.palette.warmNeutral.main,
   'text-halo-color': theme.palette.common.white,
-  'text-halo-width': 1.5
+  'text-halo-width': 1.8
 }
 
 const TRIPS_ACTIVE_CASING_PAINT = {
   'line-color': theme.palette.common.white,
   'line-offset': TRIP_LINE_OFFSET,
   'line-opacity': 0.95,
-  'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4.5, 18, 9]
+  'line-width': ['interpolate', ['linear'], ['zoom'], 9, 5, 14, 7, 18, 8.5]
 }
 
 const TRIPS_NAME_LAYOUT = {
   'symbol-placement': 'line',
-  'symbol-spacing': 350,
+  'symbol-spacing': 260,
   'text-field': [
     'case',
     [
@@ -161,15 +161,17 @@ const TRIPS_NAME_LAYOUT = {
     ]
   ],
   'text-font': ['Source Sans Pro Bold'],
-  'text-size': 11,
+  'text-size': ['interpolate', ['linear'], ['zoom'], 9, 10.5, 13, 12, 18, 14],
   'text-keep-upright': true,
-  'text-max-angle': 45
+  'text-max-angle': 45,
+  'text-padding': 4
 }
 
 const TRIPS_NAME_PAINT = {
-  'text-color': theme.palette.text.primary,
+  'text-color': theme.palette.warmNeutral.main,
   'text-halo-color': theme.palette.common.white,
-  'text-halo-width': 1
+  'text-halo-width': 2.2,
+  'text-halo-blur': 0.4
 }
 
 const STOPS_CIRCLE_HALO_PAINT = {
@@ -775,8 +777,8 @@ const MobileMap = () => {
       'line-color': theme.palette.warmNeutral.main,
       'line-offset': TRIP_LINE_OFFSET,
       'line-opacity': hasActiveTripHighlight ? 0.35 : 0.85,
-      'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.75, 18, 4.5],
-      'line-dasharray': [2, 0.75]
+      'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.8, 13, 2.75, 18, 4],
+      'line-dasharray': [3, 1.2]
     }),
     [hasActiveTripHighlight]
   )
@@ -795,7 +797,7 @@ const MobileMap = () => {
         : theme.palette.secondary.dark,
       'line-offset': TRIP_LINE_OFFSET,
       'line-opacity': 1,
-      'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.75, 18, 6]
+      'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 4.5, 18, 5.5]
     }),
     [currentStopId]
   )
@@ -1171,7 +1173,7 @@ const MobileMap = () => {
             id='trips-arrows'
             type='symbol'
             source-layer='trips'
-            minzoom={11}
+            minzoom={10}
             layout={TRIPS_ARROWS_LAYOUT}
             paint={TRIPS_ARROWS_PAINT}
           />
@@ -1179,7 +1181,7 @@ const MobileMap = () => {
             id='trips-label'
             type='symbol'
             source-layer='trips'
-            minzoom={10}
+            minzoom={9}
             layout={TRIPS_NAME_LAYOUT}
             paint={TRIPS_NAME_PAINT}
           />

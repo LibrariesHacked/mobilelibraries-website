@@ -23,16 +23,9 @@
     "start": "vite",
     "build": "vite build",
     "serve": "vite preview",
+    "lint": "standard",
     "predeploy": "vite build",
     "deploy": "gh-pages -d build"
-  },
-  "eslintConfig": {
-    "extends": "react-app",
-    "settings": {
-      "react": {
-        "version": "detect"
-      }
-    }
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",

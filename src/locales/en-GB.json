@@ -1,0 +1,91 @@
+{
+  "terms": {
+    "service": "library service",
+    "services": "library services",
+    "van": "mobile library van",
+    "vans": "mobile library vans",
+    "route": "route",
+    "routes": "routes",
+    "stop": "stop",
+    "stops": "stops",
+    "trip": "journey between stops"
+  },
+  "brand": {
+    "name": "MobileLibraries",
+    "logoAlt": "MobileLibraries — Opposite the willow tree",
+    "homeTitle": "Return to MobileLibraries map"
+  },
+  "search": {
+    "placeholder": "Search postcode, town or village",
+    "ariaLabel": "Search postcode, town or village",
+    "clearLabel": "Clear search",
+    "useLocationTitle": "Use my current location"
+  },
+  "stops": {
+    "heading": "Stops",
+    "headingCount": "Stops ({{count}})",
+    "loading": "Loading @:terms.stops",
+    "clearSelected": "Clear selected @:terms.stop {{name}}",
+    "empty": {
+      "noResults": "No mobile library @:terms.stops match your current search.",
+      "howItWorksTitle": "How mobile libraries work",
+      "prompt": "Search a postcode or village above, or pick a @:terms.service below.",
+      "steps": {
+        "search": "Search your area to find nearby @:terms.stops and next visit dates.",
+        "route": "Click any @:terms.stop or @:terms.route line to see times and timetables.",
+        "van": "Click a @:terms.van to see where it is heading today."
+      },
+      "mapKey": {
+        "stop": "Stop",
+        "route": "Route",
+        "van": "Live van"
+      }
+    },
+    "fields": {
+      "address": "Address",
+      "frequency": "Frequency",
+      "stopTime": "Stop time",
+      "access": "Access",
+      "mobileLibrary": "Mobile library"
+    },
+    "actions": {
+      "addToCalendar": "Add to calendar (.ics)",
+      "addToCalendarTitle": "Download an .ics calendar file for this @:terms.stop",
+      "printableTimetable": "Timetable (PDF)",
+      "printableTimetableTitle": "Open a printable PDF timetable for this @:terms.stop",
+      "timetable": "Council timetable",
+      "showDetails": "Show details for {{name}}",
+      "hideDetails": "Hide details for {{name}}"
+    }
+  },
+  "trip": {
+    "titleFallback": "Journey between stops",
+    "from": "From",
+    "to": "To",
+    "distance": "Distance",
+    "estimatedTime": "Estimated time",
+    "loading": "Loading journey details…",
+    "error": "Could not load journey details.",
+    "close": "Close",
+    "viewStopTitle": "View {{name}} on the map"
+  },
+  "footer": {
+    "navLabel": "Supporting pages",
+    "home": "Home",
+    "homeTitle": "Return to mobile libraries map and stop finder",
+    "accessibility": "Accessibility",
+    "accessibilityTitle": "About the accessibility of this site",
+    "data": "Data",
+    "dataTitle": "Maintaining the data used on this site and licensing",
+    "privacy": "Privacy",
+    "privacyTitle": "About your privacy on this site"
+  },
+  "pages": {
+    "loading": "Loading page…",
+    "error": "This page couldn't be loaded. Please try again later.",
+    "homeLogoAriaLabel": "MobileLibraries home"
+  },
+  "notifications": {
+    "dismiss": "Dismiss notification"
+  }
+}
