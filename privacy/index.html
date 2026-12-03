@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.mobilelibraries.org" crossorigin />
+  <link rel="preconnect" href="https://tiles.mobilelibraries.org" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="/images/mobilelibraries-favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/mobilelibraries-favicon.png" />
+  <link rel="apple-touch-icon" href="/images/mobilelibraries-app-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3E6B2F" />
+
+  <title>Privacy — MobileLibraries</title>
+  <meta name="description" content="Privacy policy for MobileLibraries: how location searches and site analytics are handled." />
+  <link rel="canonical" href="https://www.mobilelibraries.org/privacy" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MobileLibraries" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://www.mobilelibraries.org/privacy" />
+  <meta property="og:title" content="Privacy — MobileLibraries" />
+  <meta property="og:description" content="Privacy policy for MobileLibraries: how location searches and site analytics are handled." />
+  <meta property="og:image" content="https://www.mobilelibraries.org/images/mobilelibraries-og-image.png" />
+  <meta property="og:image:width" content="2048" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="MobileLibraries — UK mobile library stops, routes, and timetables" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy — MobileLibraries" />
+  <meta name="twitter:description" content="Privacy policy for MobileLibraries: how location searches and site analytics are handled." />
+  <meta name="twitter:image" content="https://www.mobilelibraries.org/images/mobilelibraries-og-image.png" />
+  <meta name="twitter:image:alt" content="MobileLibraries — UK mobile library stops, routes, and timetables" />
+
+  <link rel="manifest" href="/manifest.json" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MobileLibraries",
+      "url": "https://www.mobilelibraries.org/",
+      "description": "Find UK mobile library stops, routes, timetables, and live van locations near your postcode or village.",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Libraries Hacked",
+        "url": "https://www.librarieshacked.org/"
+      }
+    }
+  </script>
+
+  <script>
+    (function () {
+      var redirect = sessionStorage.redirect
+      delete sessionStorage.redirect
+      if (redirect && redirect != location.href) {
+        history.replaceState(null, null, redirect)
+      }
+    })()
+  </script>
+  <script type="module" crossorigin src="/assets/index-Ckekiw_E.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
+  <link rel="modulepreload" crossorigin href="/assets/mui-vendor-BHh-EAu6.js">
+  <link rel="modulepreload" crossorigin href="/assets/react-vendor-BePT_b-F.js">
+</head>
+
+<body>
+  <noscript>
+    <main style="max-width: 720px; margin: 2rem auto; padding: 1.5rem; font-family: sans-serif; color: #1F3A18;">
+      <h1>MobileLibraries — UK mobile library stops, routes &amp; timetables</h1>
+      <p>Find UK mobile library stops, routes, printable PDF timetables, calendar reminders, and live van locations near your postcode or village.</p>
+      <p>JavaScript is required to use the interactive map and stop finder.</p>
+      <nav aria-label="Supporting pages">
+        <a href="/api">API &amp; developer guide</a> ·
+        <a href="/data">Data &amp; licensing</a> ·
+        <a href="/accessibility">Accessibility</a> ·
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </main>
+  </noscript>
+  <div id="root"></div>
+</body>
+
+</html>
