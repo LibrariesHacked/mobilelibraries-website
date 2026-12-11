@@ -3,12 +3,12 @@ import test from 'node:test'
 
 import { getOtherMobiles, isMobileOnRoad } from './mobileStatus.js'
 
-test('isOnRoad only includes vehicles travelling between scheduled stops', () => {
-  for (const type of ['preRoute', 'betweenStops']) {
+test('isOnRoad includes vehicles travelling between stops or parked at a stop', () => {
+  for (const type of ['betweenStops', 'atStop']) {
     assert.equal(isMobileOnRoad({ type }), true)
   }
 
-  for (const type of ['atStop', 'offRoad', 'postRoute']) {
+  for (const type of ['preRoute', 'offRoad', 'postRoute']) {
     assert.equal(isMobileOnRoad({ type }), false)
   }
 

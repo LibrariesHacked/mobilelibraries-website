@@ -20,12 +20,11 @@ import ApiDocs from './pages/api.md'
 import Data from './pages/data.md'
 import Privacy from './pages/privacy.md'
 
-import * as localAuthoritiesModel from './models/localAuthorities'
 import * as mobilesModel from './models/mobiles'
-import * as routesModel from './models/routes'
 
 import { useApplicationStateValue } from './context/applicationState'
 import { useSearchStateValue } from './context/searchState'
+import { fetchApplicationData } from './helpers/applicationData'
 import { createLookup } from './helpers/utils'
 import { t } from './locales'
 
@@ -166,26 +165,11 @@ const MobilesApplication = () => {
     }
 
     async function loadInitialData () {
-      const [localAuthorities, mobiles, routes, locations] = await Promise.all([
-        localAuthoritiesModel.getAllLocalAuthorities(),
-        mobilesModel.getAllMobiles(),
-        routesModel.getAllRoutes(),
-        mobilesModel.getMobileLocations()
-      ])
+      const payload = await fetchApplicationData()
       if (!isMounted) return
 
-      dispatchApplicationState({
-        type: 'InitializeApplicationData',
-        localAuthorities,
-        localAuthorityLookup: createLookup(localAuthorities),
-        mobiles,
-        mobileLookup: createLookup(mobiles),
-        routes,
-        routeLookup: createLookup(routes),
-        mobileLocations: locations,
-        mobileLocationLookup: createLookup(locations, 'mobileId')
-      })
-      scheduleNextPoll(locations)
+      dispatchApplicationState(payload)
+      scheduleNextPoll(payload.mobileLocations)
     }
 
     const handleVisibilityChange = () => {

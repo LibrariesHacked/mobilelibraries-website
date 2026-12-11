@@ -1,5 +1,5 @@
 export const isMobileOnRoad = status => Boolean(
-  status && (status.type === 'preRoute' || status.type === 'betweenStops')
+  status && (status.type === 'betweenStops' || status.type === 'atStop')
 )
 
 export const getOtherMobiles = (mobiles, onRoadMobileIds) => {

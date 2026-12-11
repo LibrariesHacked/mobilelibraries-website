@@ -248,10 +248,10 @@ export class MobileLocation {
   }
 
   /**
-   * Returns whether the mobile library is currently travelling between scheduled stops.
+   * Returns whether the mobile library is currently on the road (travelling between stops or parked at a stop).
    *
    * @param {ReturnType<MobileLocation['getStatus']>} [status=this.getStatus()] - Precomputed status.
-   * @returns {boolean} True if the vehicle is currently travelling on route.
+   * @returns {boolean} True if the vehicle is on route or at a scheduled stop.
    */
   isOnRoad (status = this.getStatus()) {
     return isMobileOnRoad(status)

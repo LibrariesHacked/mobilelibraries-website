@@ -163,45 +163,59 @@ export async function getQueryStops (
   return { stops: [], totalRowCount: 0, currentPage: 1 }
 }
 
+const allQueryStopsCache = new Map()
+
 /**
  * Fetches every stop matching the selected service, mobile, or route filters.
+ * Deduplicates concurrent/repeat requests for the same filter combination.
  *
  * @param {Array<string|number>} localAuthorityFilter - Selected local authority IDs.
  * @param {Array<string|number>} mobileFilter - Selected mobile library IDs.
  * @param {Array<string|number>} routeFilter - Selected route IDs.
  * @returns {Promise<Stop[]>} All matching stops.
  */
-export async function getAllQueryStops (
+export function getAllQueryStops (
   localAuthorityFilter = [],
   mobileFilter = [],
   routeFilter = []
 ) {
-  const pageSize = 500
-  const stops = []
-  let page = 0
-  let hasMore = true
-
-  while (hasMore) {
-    const result = await getQueryStops(
-      {
-        page,
-        pageSize,
-        orderBy: { field: 'name', direction: 'asc' }
-      },
-      [],
-      '',
-      localAuthorityFilter,
-      mobileFilter,
-      routeFilter
-    )
-    if (result.stops.length === 0) break
-
-    stops.push(...result.stops)
-    hasMore = result.hasMore
-    page += 1
+  const cacheKey = JSON.stringify([localAuthorityFilter, mobileFilter, routeFilter])
+  if (allQueryStopsCache.has(cacheKey)) {
+    return allQueryStopsCache.get(cacheKey)
   }
 
-  return stops
+  const request = (async () => {
+    const pageSize = 500
+    const stops = []
+    let page = 0
+    let hasMore = true
+
+    while (hasMore) {
+      const result = await getQueryStops(
+        {
+          page,
+          pageSize,
+          orderBy: { field: 'name', direction: 'asc' }
+        },
+        [],
+        '',
+        localAuthorityFilter,
+        mobileFilter,
+        routeFilter
+      )
+      if (result.stops.length === 0) break
+
+      stops.push(...result.stops)
+      hasMore = result.hasMore
+      page += 1
+    }
+
+    return stops
+  })()
+
+  allQueryStopsCache.set(cacheKey, request)
+  request.catch(() => allQueryStopsCache.delete(cacheKey))
+  return request
 }
 
 /**

@@ -98,7 +98,9 @@ const searchReducer = (state, action) => {
         ...emptySearchLocation,
         currentStopId: null,
         currentStop: null,
-        routeFilter: [action.routeId]
+        routeFilter: Array.isArray(action.routeIds)
+          ? action.routeIds
+          : [action.routeId]
       }
     case 'ClearAll':
       return {

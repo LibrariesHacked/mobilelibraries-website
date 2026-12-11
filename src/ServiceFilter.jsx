@@ -17,10 +17,7 @@ import { useApplicationStateValue } from './context/applicationState'
 import { useSearchStateValue } from './context/searchState'
 import { useViewStateValue } from './context/viewState'
 
-import { createLookup } from './helpers/utils'
-import * as localAuthoritiesModel from './models/localAuthorities'
-import * as mobilesModel from './models/mobiles'
-import * as routesModel from './models/routes'
+import { fetchApplicationData } from './helpers/applicationData'
 
 const ActiveFilterChip = ({ label, onDelete }) => (
   <Chip onDelete={onDelete} label={label} sx={{ minHeight: 36 }} />
@@ -58,25 +55,9 @@ const Filters = () => {
     if (localAuthorities.length === 0 && !reloadingServices) {
       setReloadingServices(true)
       try {
-        const [freshAuthorities, freshMobiles, freshRoutes, freshLocations] =
-          await Promise.all([
-            localAuthoritiesModel.getAllLocalAuthorities(),
-            mobilesModel.getAllMobiles(),
-            routesModel.getAllRoutes(),
-            mobilesModel.getMobileLocations()
-          ])
-        if (freshAuthorities.length > 0) {
-          dispatchApplication({
-            type: 'InitializeApplicationData',
-            localAuthorities: freshAuthorities,
-            localAuthorityLookup: createLookup(freshAuthorities),
-            mobiles: freshMobiles,
-            mobileLookup: createLookup(freshMobiles),
-            routes: freshRoutes,
-            routeLookup: createLookup(freshRoutes),
-            mobileLocations: freshLocations,
-            mobileLocationLookup: createLookup(freshLocations, 'mobileId')
-          })
+        const payload = await fetchApplicationData()
+        if (payload.localAuthorities.length > 0) {
+          dispatchApplication(payload)
         }
       } finally {
         setReloadingServices(false)

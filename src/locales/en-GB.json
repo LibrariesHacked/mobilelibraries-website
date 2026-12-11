@@ -15,6 +15,10 @@
     "logoAlt": "MobileLibraries — Opposite the willow tree",
     "homeTitle": "Return to MobileLibraries map"
   },
+  "panel": {
+    "collapse": "Minimise panel",
+    "expand": "Search & stops"
+  },
   "search": {
     "placeholder": "Search postcode, town or village",
     "ariaLabel": "Search postcode, town or village",
@@ -29,16 +33,11 @@
     "empty": {
       "noResults": "No mobile library @:terms.stops match your current search.",
       "howItWorksTitle": "How mobile libraries work",
-      "prompt": "Search a postcode or village above, or pick a @:terms.service below.",
+      "prompt": "Search a postcode or village or pick a @:terms.service.",
       "steps": {
         "search": "Search your area to find nearby @:terms.stops and next visit dates.",
         "route": "Click any @:terms.stop or @:terms.route line to see times and timetables.",
         "van": "Click a @:terms.van to see where it is heading today."
-      },
-      "mapKey": {
-        "stop": "Stop",
-        "route": "Route",
-        "van": "Live van"
       }
     },
     "fields": {
@@ -57,6 +56,15 @@
       "showDetails": "Show details for {{name}}",
       "hideDetails": "Hide details for {{name}}"
     }
+  },
+  "legend": {
+    "title": "Map key",
+    "stop": "Stop",
+    "route": "Route",
+    "van": "Live van",
+    "routesTitle": "Routes",
+    "show": "Show map key",
+    "hide": "Hide map key"
   },
   "trip": {
     "titleFallback": "Journey between stops",

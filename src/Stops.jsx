@@ -571,7 +571,7 @@ const Stops = () => {
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        height: '100%',
+        flex: '0 1 auto',
         minHeight: 0,
         overflow: 'hidden'
       }}
@@ -619,7 +619,7 @@ const Stops = () => {
         <ServiceFilter />
       </Box>
 
-      <Box sx={{ flexGrow: 1, minHeight: 0, overflowY: 'auto', px: 0.25 }}>
+      <Box sx={{ flex: '0 1 auto', minHeight: 0, overflowY: 'auto', px: 0.25 }}>
         {displayedStops.length > 0
           ? (
             <Stack spacing={1}>
@@ -667,57 +667,6 @@ const Stops = () => {
                           <Typography component='li' variant='body2'>
                             {t('stops.empty.steps.van')}
                           </Typography>
-                        </Stack>
-                        <Stack
-                          direction='row'
-                          spacing={1.5}
-                          useFlexGap
-                          sx={{
-                            flexWrap: 'wrap',
-                            alignItems: 'center',
-                            pt: 0.5
-                          }}
-                        >
-                          <Stack direction='row' spacing={0.6} sx={{ alignItems: 'center' }}>
-                            <Box
-                              aria-hidden='true'
-                              sx={{
-                                width: 11,
-                                height: 11,
-                                borderRadius: '50%',
-                                backgroundColor: 'primary.main',
-                                border: '2px solid',
-                                borderColor: 'common.white',
-                                boxShadow: theme => `0 0 0 2px ${theme.palette.secondary.light}`
-                              }}
-                            />
-                            <Typography variant='caption'>
-                              {t('stops.empty.mapKey.stop')}
-                            </Typography>
-                          </Stack>
-                          <Stack direction='row' spacing={0.6} sx={{ alignItems: 'center' }}>
-                            <Box
-                              aria-hidden='true'
-                              sx={{
-                                width: 16,
-                                height: 3,
-                                borderRadius: 1,
-                                backgroundColor: 'warmNeutral.main'
-                              }}
-                            />
-                            <Typography variant='caption'>
-                              {t('stops.empty.mapKey.route')}
-                            </Typography>
-                          </Stack>
-                          <Stack direction='row' spacing={0.5} sx={{ alignItems: 'center' }}>
-                            <DirectionsBusIcon
-                              aria-hidden='true'
-                              sx={{ fontSize: '0.95rem', color: 'primary.main' }}
-                            />
-                            <Typography variant='caption'>
-                              {t('stops.empty.mapKey.van')}
-                            </Typography>
-                          </Stack>
                         </Stack>
                       </Stack>
                       )}
