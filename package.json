@@ -10,7 +10,7 @@
     "@geovation/gb-name-index": "github:Geovation/gb-name-index#v1.0.0",
     "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.5.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "maplibre-gl": "^6.15.0",
     "markdown-to-jsx": "^9.10.3",
     "react": "^19.3.1",
